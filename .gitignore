@@ -17,10 +17,11 @@ dist/
 crash.log
 *.log
 
-# 截图/图标生成脚本(临时工具)
+# 生成脚本(临时工具)
 docs/capture.py
 docs/capture.ps1
 docs/generate_icon.py
+docs/regen_ico.py
 
 # OS 文件
 Thumbs.db
