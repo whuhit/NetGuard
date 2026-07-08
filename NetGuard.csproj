@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- 调试时暂不强制管理员,调试通过后改回 true -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>NetGuard</AssemblyName>
+    <RootNamespace>NetGuard</RootNamespace>
+    <Version>1.0.0</Version>
+    <Company>NetGuard</Company>
+    <Product>NetGuard - 应用断网工具</Product>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

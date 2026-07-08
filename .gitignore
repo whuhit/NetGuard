@@ -1,0 +1,25 @@
+# .NET 构建产物
+bin/
+obj/
+*.dll
+*.pdb
+*.exe
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# 日志和崩溃报告
+crash.log
+*.log
+
+# 截图脚本(临时工具)
+docs/capture.py
+docs/capture.ps1
+
+# OS 文件
+Thumbs.db
+Desktop.ini
+.DS_Store
