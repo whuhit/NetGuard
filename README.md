@@ -71,9 +71,32 @@ bin/Release/net8.0-windows/NetGuard.exe
 
 ### 发布为单文件
 
+**方式一：framework-dependent（推荐，文件小 ~200KB）**
+
+生成的单文件 exe 仅 200KB，但目标机器需要安装 [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)：
+
 ```bash
-dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true
+dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish
 ```
+
+发布后 `publish/NetGuard.exe` 即可拷到任意 Windows 机器运行（前提：目标机器已装 .NET 8 Desktop Runtime）。
+
+**方式二：self-contained（免安装运行时，文件大 ~150MB）**
+
+内嵌完整 .NET 运行时，拷到任何 Windows 机器直接运行，无需安装任何东西：
+
+```bash
+dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+```
+
+### 拷贝到其他电脑运行
+
+| 发布方式 | exe 大小 | 目标机器要求 |
+|---------|---------|------------|
+| framework-dependent | ~200KB | 需安装 .NET 8 Desktop Runtime |
+| self-contained | ~150MB | 无需任何安装，直接运行 |
+
+如果目标机器没有 .NET 8 Desktop Runtime 且不想安装，使用 self-contained 方式发布。
 
 ## 🔧 工作原理
 
